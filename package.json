@@ -1,0 +1,20 @@
+{
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:infra": "node scripts/dev-infra.mjs",
+    "dev:api": "npm run dev -w @faka/api",
+    "dev:worker": "npm run worker -w @faka/api",
+    "dev:admin": "npm run dev -w @faka/admin",
+    "dev:web": "npm run dev -w @faka/web",
+    "test": "npm run test -w @faka/shared && npm run test -w @faka/api",
+    "test:integration": "npm run test:integration -w @faka/api"
+  },
+  "devDependencies": {
+    "embedded-postgres": "18.4.0-beta.17",
+    "redis-memory-server": "^0.17.1"
+  }
+}

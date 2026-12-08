@@ -1,0 +1,23 @@
+# 每个服务单独构建、单独扩容。数据库和 Redis 仍用仓库根目录的 docker-compose.yml。
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file: .env
+    ports:
+      - "3001:3001"
+  worker:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    env_file: .env
+    command: ["npm", "run", "start:worker", "-w", "@faka/api"]
+  admin:
+    build:
+      context: .
+      dockerfile: apps/admin/Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://127.0.0.1:3001
+    ports:
+      - "3002:3002"
